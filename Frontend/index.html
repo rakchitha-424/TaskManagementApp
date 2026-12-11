@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <section id="authSection">
+            <h1>Task Manager</h1>
+            <p>Organize your day, achieve your goals.</p>
+
+            <div id="registerSection">
+                <h2>Create Account</h2>
+                <input type="text" id="registerUsername" placeholder="Username">
+                <input type="email" id="registerEmail" placeholder="Email">
+                <input type="password" id="registerPassword" placeholder="Password">
+                <button onclick="register()">Register</button>
+                <p>Already have an account?
+                    <a href="#" onclick="showLogin()">Login</a>
+                </p>
+            </div>
+
+            <div id="loginSection" style="display:none;">
+                <h2>Login</h2>
+                <input type="text" id="loginUsername" placeholder="Username">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <button onclick="login()">Login</button>
+                <p>New user?
+                    <a href="#" onclick="showRegister()">Create Account</a>
+                </p>
+            </div>
+        </section>
+
+        <section id="taskSection" style="display:none;">
+            <h1>Task Manager</h1>
+            <button onclick="logout()">Logout</button>
+
+            <section class="task-form">
+                <h2>Add New Task</h2>
+                <input type="text" id="taskTitle" placeholder="Enter task title">
+                <textarea id="taskDescription" placeholder="Enter task description"></textarea>
+                <input type="date" id="taskDate">
+                <button id="addTaskBtn">Add Task</button>
+            </section>
+
+            <section class="task-list">
+                <h2>My Tasks</h2>
+                <div class="task-stats">
+                    <p>Pending: <span id="pendingCount">0</span></p>
+                    <p>Completed: <span id="completedCount">0</span></p>
+                </div>
+                <div id="tasksContainer">
+                    <p>No tasks added yet.</p>
+                </div>
+            </section>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
